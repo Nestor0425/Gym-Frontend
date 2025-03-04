@@ -7,9 +7,9 @@ import CajeroDashboard from './components/CajeroDashboard';
 import MantenimientoDashboard from './components/MantenimientoDashboard';
 import RedirectByRole from './components/RedirectByRole';
 
-const PrivateRoute = ({ element }: { element: React.ReactElement }) => {
+const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
   const token = localStorage.getItem('token'); // 🔹 Verifica si hay un token
-  return token ? element : <Navigate to="/" />; // 🔹 Si no hay token, redirige al login
+  return token ? children : <Navigate to="/" />; // 🔹 Si no hay token, redirige al login
 };
 
 function App() {
@@ -18,10 +18,38 @@ function App() {
       <RedirectByRole />
       <Routes>
         <Route path="/" element={<Login />} />
-        <Route path="/admin-dashboard" element={<PrivateRoute element={<AdminDashboard />} />} />
-        <Route path="/user-dashboard" element={<PrivateRoute element={<UserDashboard />} />} />
-        <Route path="/cajero-dashboard" element={<PrivateRoute element={<CajeroDashboard />} />} />
-        <Route path="/mantenimiento-dashboard" element={<PrivateRoute element={<MantenimientoDashboard />} />} />
+        <Route
+          path="/admin-dashboard"
+          element={
+            <PrivateRoute>
+              <AdminDashboard />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/user-dashboard"
+          element={
+            <PrivateRoute>
+              <UserDashboard />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/cajero-dashboard"
+          element={
+            <PrivateRoute>
+              <CajeroDashboard />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/mantenimiento-dashboard"
+          element={
+            <PrivateRoute>
+              <MantenimientoDashboard />
+            </PrivateRoute>
+          }
+        />
       </Routes>
     </>
   );
