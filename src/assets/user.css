@@ -1,0 +1,174 @@
+/* General */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+/* Contenedor principal */
+.container, .dashboard-container {
+    display: flex;
+    background-color: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 900px;
+    max-width: 95%;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+}
+
+/* Sección de imagen */
+.image-section {
+    flex: 1;
+    background-image: url('image.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    width: 100%;
+    height: 300px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+/* Sección de formulario y dashboard */
+.form-section, .dashboard-section {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Tarjeta de reportes */
+.report-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.report-card h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.report-card label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+    background: #f9f9f9;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #bc8f56;
+    box-shadow: 0px 0px 8px rgba(188, 143, 86, 0.5);
+}
+
+button {
+    width: 100%;
+    background: #bc8f56;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #a57a45;
+    transform: scale(1.03);
+}
+
+.file-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.file-input input[type="file"] {
+    display: none;
+}
+
+.file-input label {
+    color: #bc8f56;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+p button {
+    background: none;
+    border: none;
+    color: #bc8f56;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+p button:hover {
+    text-decoration: underline;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .container, .dashboard-container {
+        width: 95%;
+        padding: 20px;
+    }
+    .image-section {
+        height: 200px;
+    }
+    .form-section, .dashboard-section {
+        width: 100%;
+        padding: 20px;
+    }
+    .report-card {
+        width: 90%;
+    }
+}

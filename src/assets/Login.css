@@ -1,0 +1,127 @@
+/* General */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Contenedor principal */
+.container {
+    display: flex;
+    background-color: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    width: 800px;
+    max-width: 95%;
+    flex-direction: row;
+    align-items: center;
+}
+
+/* Sección de imagen */
+.image-section {
+    flex: 1;
+    background-image: url('image.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    height: 100%;
+    min-height: 400px;
+    width: 100%;
+}
+
+/* Sección de formulario */
+.form-section {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Formulario */
+form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border 0.3s;
+}
+
+input:focus {
+    border-color: #bc8f56;
+    box-shadow: 0px 0px 5px rgba(188, 143, 86, 0.5);
+}
+
+button {
+    width: 100%;
+    background: #bc8f56;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #a57a45;
+}
+
+p button {
+    background: none;
+    border: none;
+    color: #bc8f56;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+p button:hover {
+    text-decoration: underline;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        width: 90%;
+    }
+    .image-section {
+        height: 250px;
+        width: 100%;
+    }
+    .form-section {
+        width: 100%;
+        padding: 30px;
+    }
+}
