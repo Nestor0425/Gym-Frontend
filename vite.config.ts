@@ -7,7 +7,7 @@ export default defineConfig({
     port: 5173, // Puerto del frontend
     proxy: {
       '/api': {
-        target: 'http://localhost:3000', // Backend
+        target: 'https://backend-lqzw.onrender.com', // Backend
         changeOrigin: true,
         secure: false,
       },

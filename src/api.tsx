@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Crear instancia de Axios con configuración base
 const api = axios.create({
-  baseURL: 'http://localhost:3000', // Ajusta la URL de tu API
+  baseURL: 'https://backend-lqzw.onrender.com', // Ajusta la URL de tu API
 });
 
 // Interceptor para agregar el token a todas las peticiones
