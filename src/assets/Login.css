@@ -1,5 +1,6 @@
 /* General */
-body {
+/* Aplica solo en la vista de login */
+.login-body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: #e0e0e0;
@@ -8,6 +9,7 @@ body {
     align-items: center;
     height: 100vh;
 }
+
 
 /* Contenedor principal */
 .container {

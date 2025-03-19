@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import api from '../api';
 import styled from 'styled-components';
 import backgroundImage from '../assets/gym6.jpg'; // Asegúrate de que la ruta sea correcta
+import log from '../utils/logger';
 
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB límite
@@ -56,6 +57,7 @@ const UserDashboard: React.FC = () => {
 
   const handleSubmit = async (tipo: TipoReporte) => {
     if (!reportes[tipo].descripcion.trim() || !reportes[tipo].ubicacion.trim()) {
+      log.warn("Intento de envío con campos vacíos.");
       alert("Completa todos los campos.");
       return;
     }
@@ -78,9 +80,10 @@ const UserDashboard: React.FC = () => {
       }));
       setModalOpen((prev) => ({ ...prev, [tipo]: false })); // Cerrar modal tras enviar
     } catch (error) {
-      console.error('Error:', error);
-      alert('Error al enviar el reporte.');
-    }
+        log.error('Error al enviar el reporte:', error);
+        alert('Error al enviar el reporte.');
+      }
+    
   };
 
   return (

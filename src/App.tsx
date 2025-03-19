@@ -1,5 +1,6 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
+import log from './utils/logger'; // 🔹 Importamos el logger
 import Login from './components/Login';
 import AdminDashboard from './components/AdminDashboard';
 import UserDashboard from './components/UserDashboard';
@@ -9,10 +10,18 @@ import RedirectByRole from './components/RedirectByRole';
 
 const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
   const token = localStorage.getItem('token'); // 🔹 Verifica si hay un token
-  return token ? children : <Navigate to="/" />; // 🔹 Si no hay token, redirige al login
+  if (!token) {
+    log.warn('Acceso denegado: No hay token, redirigiendo al login');
+    return <Navigate to="/" />;
+  }
+
+  log.info('Acceso permitido: Token válido');
+  return children;
 };
 
 function App() {
+  log.info('Renderizando App.tsx');
+
   return (
     <>
       <RedirectByRole />

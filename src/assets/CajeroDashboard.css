@@ -1,0 +1,142 @@
+/* Centrar la vista y agregar estilos generales */
+body {
+    min-height: 100vh;  /* Permite que crezca con el contenido */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Alinea el contenido desde arriba */
+    background-color: #e0e0e0;
+    margin: 0;
+    padding: 20px; /* Espacio para que no quede pegado */
+}
+/* Aseguramos que la vista esté centrada y alineada */
+.cajero-container {
+    min-height: 100vh;  /* Permite que crezca con el contenido */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Alinea el contenido desde arriba */
+    background-color: #e0e0e0;
+    margin: 0;
+    padding: 20px; /* Espacio para que no quede pegado */
+}
+
+
+/* Contenedor principal */
+.cajero-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    width: 500px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Título */
+.cajero-container h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Botón de Cerrar Sesión */
+.cajero-container .logout-btn {
+    background-color: #b57f42;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 20px;
+    transition: background 0.3s ease;
+}
+
+.cajero-container .logout-btn:hover {
+    background-color: #996b35;
+}
+
+/* Formulario de registro */
+.cajero-container .form-container {
+    width: 100%;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.cajero-container h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Inputs */
+.cajero-container input,
+.cajero-container select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+/* Botón de registrar pago */
+.cajero-container .register-btn {
+    background-color: #b57f42;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+.cajero-container .register-btn:hover {
+    background-color: #996b35;
+}
+
+/* Historial de pagos */
+.cajero-container .table-container {
+    width: 100%;
+    margin-top: 20px;
+    overflow-x: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Tabla */
+.cajero-container table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.cajero-container thead {
+    background-color: #f4f4f4;
+}
+
+.cajero-container th,
+.cajero-container td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-size: 14px;
+}
+
+.cajero-container th {
+    font-weight: bold;
+}
+
+.cajero-container tbody tr:hover {
+    background-color: #f9f9f9;
+}

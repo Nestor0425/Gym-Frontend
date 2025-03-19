@@ -2,11 +2,28 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api';
+import log from '../utils/logger';
+import '../assets/MantenimientoDashboard.css';
+
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, Legend, 
   PieChart, Pie, Cell, ResponsiveContainer, LineChart, Line
 } from 'recharts';
 
+// 🔹 Función para aplicar estilos a los logs
+const styledLog = (level: 'info' | 'warn' | 'error' | 'debug', message: string, style: string, ...args: any[]) => {
+  if (log[level]) {
+    log[level](`%c${message}`, style, ...args);
+  }
+};
+
+// 🌟 Estilos personalizados para los logs
+const styles = {
+  info: 'color: blue; font-weight: bold; background: lightblue; padding: 2px 4px; border-radius: 4px;',
+  warn: 'color: orange; font-weight: bold; background: lightyellow; padding: 2px 4px; border-radius: 4px;',
+  error: 'color: red; font-weight: bold; background: lightcoral; padding: 2px 4px; border-radius: 4px;',
+  debug: 'color: green; font-weight: bold; background: lightgreen; padding: 2px 4px; border-radius: 4px;',
+};
 interface Reporte {
   id: number;
   descripcion: string;
@@ -26,6 +43,8 @@ const MantenimientoDashboard: React.FC = () => {
 
   useEffect(() => {
     const fetchReportes = async () => {
+      styledLog('info', '📥 Cargando reportes de instalaciones...', styles.info);
+
       try {
         const token = localStorage.getItem('token');
         if (!token) throw new Error('No hay token de autenticación. Inicia sesión.');
@@ -35,7 +54,10 @@ const MantenimientoDashboard: React.FC = () => {
         });
 
         setReportes(response.data);
+        styledLog('debug', '📊 Reportes obtenidos:', styles.debug, response.data);
+
       } catch (error) {
+        styledLog('error', '❌ Error al obtener reportes:', styles.error, error);
         if (error instanceof Error) {
           setError(error.message);
         } else {
@@ -50,11 +72,13 @@ const MantenimientoDashboard: React.FC = () => {
   }, []);
 
   const openModal = (imageUrl: string) => {
+    styledLog('info', `🔍 Abriendo imagen de evidencia: ${imageUrl}`, styles.info);
     setSelectedImage(imageUrl);
     setModalOpen(true);
   };
 
   const closeModal = () => {
+    styledLog('info', '❌ Cerrando modal de evidencia', styles.info);
     setModalOpen(false);
     setSelectedImage(null);
   };
@@ -85,13 +109,13 @@ const MantenimientoDashboard: React.FC = () => {
 
   return (
     
-    <div>
+    <div className="mantenimiento-container">
       <h2>Panel de Mantenimiento</h2>
       <p>Bienvenido al panel de mantenimiento. Aquí puedes ver estadísticas y reportes.</p>
 
-      <button onClick={() => { localStorage.removeItem('token'); navigate('/'); }}>
-        Cerrar Sesión
-      </button>
+      <button className="cerrar-sesion" onClick={() => { localStorage.removeItem('token'); navigate('/'); }}>
+      Cerrar Sesión
+    </button>
 
       {loading ? <p>Cargando datos...</p> : error ? <p style={{ color: 'red' }}>{error}</p> : (
         <>
@@ -174,12 +198,6 @@ const MantenimientoDashboard: React.FC = () => {
               )}
             </tbody>
           </table>
-          <h2>Panel de Mantenimiento</h2>
-      <p>Bienvenido al panel de mantenimiento. Aquí puedes ver estadísticas y reportes.</p>
-
-      <button onClick={() => { localStorage.removeItem('token'); navigate('/'); }}>
-        Cerrar Sesión
-      </button>
         </>
       )}
 
